@@ -42,7 +42,8 @@ store-assets/
 │   ├── manual-upgrade.md          # unknown origin and local adaptation example
 │   └── session-handoff.md         # saved-state startup and canonical field handoff
 ├── scripts/
-│   └── check-store-assets.mjs      # standalone Node.js standard-library checker
+│   ├── check-store-assets.mjs      # standalone Node.js standard-library checker
+│   └── compare-asset-trees.mjs     # standalone read-only tree comparison
 ├── microsoft-store/
 │   ├── asset-rules.md             # sourced roles and inventory ownership
 │   ├── current/

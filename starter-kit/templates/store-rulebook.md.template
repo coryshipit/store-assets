@@ -1,5 +1,5 @@
 ---
-template_version: 1.7.0
+template_version: 1.8.0
 ---
 
 # {{PRODUCT_NAME}} Store Assets — Rules
@@ -90,6 +90,7 @@ current/<locale>/
 - Must not be replaced until the user confirms the new submission is live.
 - If a newer publication is confirmed but promotion is unfinished, this remains the last archived baseline; report the archive gap instead of claiming it matches the latest live state.
 - Older published versions are preserved through retained Git history. Each submitted attempt also records its immutable commit/path reference; today's `current/` path is not a historical snapshot identifier.
+- Preparation-time status and version wording in archived files is historical context. Consult the associated submission record and events for current status; flag known stale wording in its Review notes. The local archive does not establish an independently verified backend match.
 
 ### `release-prep/`
 
@@ -244,7 +245,7 @@ Publication confirmed date:
 Field rules for a new or resumed preparation:
 
 - `Update type`: `listing-only` for store content/assets without a new application package; `package-update` for a new package, including a mixed package-and-listing update. These labels are local workflow terms.
-- `Released application version`: confirmed published version for this task.
+- `Released application version`: confirmed published baseline when preparation begins; retain it after publication. `Application version` identifies this submission's target. Preserve ambiguous or overwritten legacy values and explain available evidence and uncertainty in Review notes; do not infer history.
 - `Application version`: same released version for `listing-only`; the confirmed application-project target or `Pending — <reason>` for `package-update`.
 - `New package version` and `Package evidence`: `Not applicable` for `listing-only`; actual package version and application-project evidence references for `package-update`, or `Pending — <reason>` during incomplete preparation. These fields concern the new package, not whether the already published app has a package.
 - Package evidence identifies the relevant artifact/build/QA sources without copying binaries, credentials, or signing material here. Product version, package version, toolkit release, and this rulebook's template version are distinct values.

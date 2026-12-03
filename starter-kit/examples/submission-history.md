@@ -72,3 +72,8 @@ If later supplied platform evidence reports only `2026-10-23` with timezone `Asi
 - A legacy `Publication date: 2026-10-09` may mean the date a user confirmed go-live. Preserve that value and explain its known/unknown meaning in Review notes. Do not silently relabel it as a platform date or fabricate original observation times. Add a correction/evidence entry when clarification is obtained, retaining old/new values and the source.
 
 These examples require deliberate Git and record handling. The [read-only checker](../checking.md) can inspect structural references and structured events, but it does not create snapshots, migrate records, authenticate external sources, or perform promotion.
+## Baseline and archived preparation wording
+
+For a package update prepared while 1.0.1 is published, record `Released application version: 1.0.1` and `Application version: 1.1.0`. Keep both values after 1.1.0 is confirmed live. For a listing-only update prepared against 1.1.0, both values are 1.1.0. If a legacy baseline was overwritten and cannot be established, preserve the recorded value and describe the uncertainty in Review notes.
+
+A promoted listing may still say `not submitted` as part of the approved preparation text. Preserve that text and the immutable attempt snapshot; identify the promoted attempt and archive paths in the submission record and flag the historical wording in Review notes. User confirmation and the local archive do not prove a byte-for-byte backend match.

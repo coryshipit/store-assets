@@ -128,6 +128,8 @@ Examples: `My App` → `my-app-store-assets.md`; `MyApp` → `myapp-store-assets
 | `{{PUBLICATION_DATE}}` | platform publication date only when evidenced; may stay empty even when status is `Published` |
 | `{{PUBLICATION_CONFIRMED_DATE}}` | date explicit user go-live confirmation was received; separate from the platform publication date |
 
+For a new record, `Released application version` is the confirmed published baseline when preparation begins; retain it after publication. `Application version` is the target for this submission. Preserve ambiguous or overwritten legacy values and explain the evidence and uncertainty in Review notes; do not infer history.
+
 Submission version values describe that submission only; they do not rewrite initialization facts or historical records. A pending value is a known gap, not a `{{...}}` token. If task identity, type, released version, or scope cannot be established, ask before writing candidate content or a new record; read-only investigation may continue. Other missing facts block only dependent work and readiness. Never use `Not applicable` to hide missing package-update evidence.
 
 ### 2.1 Update types and field applicability
@@ -137,7 +139,7 @@ These are Store Assets task labels, not Partner Center submission categories.
 | Rule | `listing-only` | `package-update` |
 |---|---|---|
 | Scope | Store copy, screenshots, Logos, or other supported listing assets; no new application package | New application package, with or without listing/asset changes (a mixed update uses this type) |
-| Released application version | Required, confirmed current version | Required, confirmed current version |
+| Released application version | Required, confirmed published baseline at preparation | Required, confirmed published baseline at preparation |
 | Candidate application version | Same as the released version; never auto-increment | Actual target version from the application project; may remain pending during preparation |
 | New package version | `Not applicable` | Exact package version from evidence; may remain pending during preparation |
 | Package evidence | `Not applicable` — no new package in this task | References identifying the candidate package and its build/QA evidence; may remain pending during preparation |
@@ -270,8 +272,11 @@ Only after the user explicitly confirms the app is live:
 2. Reverify that attempt's immutable snapshot. Confirm the complete approved `release-prep/<locale>/` content still matches it, or deliberately recover the exact stored snapshot into an isolated staging directory for inspection. Never promote later edits or an unavailable snapshot on the strength of a moving `current/` link.
 3. Replace each affected `current/<locale>/` tree with that complete approved snapshot, so removed files do not remain as live assets. Keep the attempt's original commit/path references unchanged even though those paths may no longer exist in today's working tree.
    Include the complete approved `shared/` scope when present. Rebase inventory `source`/`export` paths from the candidate state to `current/` in the promoted working copy; this path-only change preserves approved source/export bytes. Retain the committed inventory and original attempt references. Deleting a local export does not prove the remote field was cleared; record actual upload/removal/live observations with evidence.
+   Preparation-time status and version statements in archived files remain historical context. Keep the approved text unchanged and use the submission record and events as the status authority. In Review notes, identify the promoted attempt and archive paths and flag known stale wording. The local archive does not establish a word-for-word backend comparison.
 4. After verifying the replacement, add a local `promoted` event identifying the attempt and remove only the completed preparation. If verification or replacement cannot finish, keep the known Published status, candidate files, and an explicit uncompleted-promotion item; do not add a promoted event or delete the candidate. A later task can finish this archive operation without reopening the submission as Draft.
 5. Report which assets are archived and whether the live store page was actually observed. User confirmation permits promotion; it does not prove an independent live-page comparison. Preserve any unverified page result.
+
+For a handoff, use the existing record's events and Review notes to distinguish the user's confirmation, observed backend status, known occurrence/observation time and precision, external ID if available, and the scope and source of any independent comparison. Leave unknown facts unknown; a missing ID, timestamp or backend hash does not negate a reported publication. Do not create a competing status ledger.
 
 The agent must not set `Published` or update `current/` without that explicit confirmation.
 

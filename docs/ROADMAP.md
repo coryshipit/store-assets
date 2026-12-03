@@ -164,6 +164,7 @@ update the submission record (status = Published)
 | G | Research and optimize the testing approach | in progress | I.6 aligns focused scenarios, evidence/retry/cleanup rules and release review after evaluating `testing/qa-strategy`. The first ten-scenario native independent execution set passed; repeated execution, cost/reliability and broader release-gate evaluation remain open. |
 | H | Clarify the unpacked-package user experience | proposed | first-time users may not know which folder to use after unzipping the release; improve the delivery artifact and make usage instructions explicit (2026-08-09) |
 | I | Iterate from DirPilot usage feedback | done | I.1-I.6 merged into `main` on 2026-10-27; implementation/artifact evidence and ten selected independent scenarios passed. Release checks remain separate. See [`DIRPILOT-ITERATION.md`](DIRPILOT-ITERATION.md). |
+| J | Evaluate and iterate from MarkGlide 1.1.0 usage feedback | in progress | Initial archive and version wording is in the working tree; verification and remaining proposals are tracked in [`MARKGLIDE-ITERATION.md`](MARKGLIDE-ITERATION.md). |
 
 ### Task I stages
 
