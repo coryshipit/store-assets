@@ -12,7 +12,7 @@ powershell -NoProfile -File tests/exercises/submission-history.ps1
 
 Requires Git and PowerShell 5.1 or later. The exercise copies only the standalone kit and synthetic fixture inputs into a new directory under the operating-system temporary directory. It initializes/commits/clones only those disposable repositories, uses a fictional local Git identity, never contacts an external remote, and removes its verified execution directory on completion. It does not stage, commit, or change this Store Assets repository. Sources and assertions remain versioned; run outputs/logs are not committed.
 
-The script constructs known artifacts and invokes Git to exercise the reference contract. It is not a fresh-agent test, does not prove an agent will follow the instructions, and is not the planned I.3 validator. It prints independent assertions and fails if one does not hold.
+The script constructs known artifacts and invokes Git to exercise the reference contract. It is not a fresh-agent test, does not prove an agent will follow the instructions, and is separate from the implemented I.3 checker. It prints independent assertions and fails if one does not hold.
 
 ## A. Rejection, correction, and first promotion
 
