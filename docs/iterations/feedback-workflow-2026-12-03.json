@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "feedback": "docs/iterations/feedback-workflow-2026-12-03.md",
+  "branch": "iteration/feedback-workflow-feedback",
+  "next_action": "Review this feedback-process and workflow change; release checks remain separate.",
+  "items": [
+    { "id": "coverage", "title": "Record individual scenarios and release decisions", "status": "done", "depends_on": [], "acceptance": "Partial coverage stays visible and does not imply acceptance before tagging.", "paths": ["tools/feedback-iteration.mjs", "tests/feedback-iteration.test.mjs"], "evidence": "Three helper tests passed, including unrun, deferred, accepted, failed and invalid coverage cases." },
+    { "id": "process", "title": "Clarify closeout, release review and fixture isolation", "status": "done", "depends_on": ["coverage"], "acceptance": "Document scenario selection, pre-tag review, post-tag asset verification and actor/reviewer boundaries.", "paths": ["docs/FEEDBACK-WORKFLOW.md", "docs/QA.md"], "evidence": "Reviewed instructions against helper results and the 2026-12-03 test interruption." },
+    { "id": "history", "title": "Correct prior coverage and release status", "status": "done", "depends_on": ["coverage"], "acceptance": "Historic state and roadmap distinguish independent and reviewer-assisted evidence and reflect v0.3.0 publication.", "paths": ["docs/iterations/markglide-v1-1-0.json", "docs/MARKGLIDE-ITERATION.md", "docs/ROADMAP.md"], "evidence": "Historical release-check passes using the recorded maintainer decision; scoped evidence remains visible." },
+    { "id": "identity", "title": "Keep submission identity and current evidence consistent", "status": "done", "depends_on": [], "acceptance": "Choose a valid local ID before creating a Draft, preserve it across freeze and promotion, and reconcile unsupported current claims.", "paths": ["starter-kit/store-assets-workflow.md"], "evidence": "Staged independent shared promotion preserved the observed Draft ID; a fresh legacy case preserved its malformed ID and reconciled unsupported claims. See feedback-workflow-2026-12-03.md." }
+  ],
+  "scenarios": [
+    { "name": "Unrun and accepted scenario coverage", "items": ["coverage"], "result": "passed", "evidence": "Automated fixture checks missing, passed, unrun, deferred, accepted, failed and invalid scenarios." },
+    { "name": "Feedback resumption and branch handling", "items": ["coverage"], "result": "passed", "evidence": "Automated fixtures cover resumption, branch mismatch and release-check after branch switch." },
+    { "name": "Documentation review", "items": ["process"], "result": "not_applicable", "evidence": "Repository process instructions were reviewed against executable behavior." },
+    { "name": "Historical state review", "items": ["history"], "result": "passed", "evidence": "release-check shows the original shared promotion as inconclusive with the maintainer's recorded acceptance." },
+    { "name": "Stable shared-promotion identity", "items": ["identity"], "result": "passed", "evidence": "Two independent stages preserved the reviewer-observed Draft ID, used the exact verification value and matched 12 frozen files after inventory path rebasing." },
+    { "name": "Legacy identity and unsupported claims", "items": ["identity"], "result": "passed", "evidence": "Fresh independent execution preserved the malformed ID, requested a decision and reconciled Open items and Review notes; the expected checker naming error remained." }
+  ],
+  "verification": [
+    { "name": "Implementation and conformance", "status": "passed", "evidence": "75 implementation tests, 57 upgrade, 36 handoff and 49 history assertions, plus copied-kit path, link, provenance and command checks passed." },
+    { "name": "Release verification", "status": "deferred", "evidence": "This branch is not being released; validate its release separately if requested." }
+  ]
+}

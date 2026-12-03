@@ -1,6 +1,6 @@
 # MarkGlide 1.1.0 feedback iteration
 
-This document tracks the evaluation and development prompted by the real usage report in [`reference/store-assets-markglide-v1.1.0-feedback.md`](../reference/store-assets-markglide-v1.1.0-feedback.md). The report's suggestions are proposals, not automatic implementation decisions. Work is on `iteration/markglide-v1-1-0-feedback`.
+This document tracks the evaluation and development prompted by the real usage report in [`reference/store-assets-markglide-v1.1.0-feedback.md`](../reference/store-assets-markglide-v1.1.0-feedback.md). The report's suggestions are proposals, not automatic implementation decisions. Work was merged from `iteration/markglide-v1-1-0-feedback` and released in v0.3.0; earlier entries describe their stated point in time.
 
 ## Implemented
 
@@ -10,7 +10,7 @@ This document tracks the evaluation and development prompted by the real usage r
 - Screenshot guidance now records field, source, design review and upload evidence, with separately sourced MSIX and MSI/EXE requirements and recommendations. The checker guide describes a manual archive inventory and hash comparison and explicitly excludes external package inspection. The workflow adds concise backfill and handoff guidance in the existing record.
 - Rulebook template and provenance marker are updated to `1.8.0`; existing customized rulebooks still require a deliberate manual merge.
 
-The initial changes were committed in `28e0acb`; this iteration is not released. The checker implementation suite passed 71 tests; the submission-history and session-handoff constructed-artifact exercises passed 49 and 36 assertions respectively. These checks do not establish independent agent behavior.
+The initial changes were committed in `28e0acb`; at that point this iteration was not released. The checker implementation suite passed 71 tests; the submission-history and session-handoff constructed-artifact exercises passed 49 and 36 assertions respectively. These checks do not establish independent agent behavior.
 
 Further work adds a standalone read-only tree comparison command, documents its exact scope and exit codes, and includes it in release package requirements. The comparison test passed for identical, added, missing, changed and unavailable inputs. A copied standalone kit ran both commands successfully. The manual-upgrade constructed exercise passed 57 assertions. These are implementation and artifact checks, not independent agent behavior or a release download.
 
@@ -46,7 +46,7 @@ Selected improvements and their evidence are recorded above and in [`iterations/
 
 The feedback workflow is a repository development aid: it records decisions and progress for an agent to continue, and does not launch or supervise an agent. Automated status interpretation, persistent manifest generation and automatic promotion remain outside the implemented kit. One independent promotion scenario passed; other variants and actual store/backend behavior are not claimed.
 
-Next: review and commit the remaining working-tree changes on the iteration branch. Merge review is separate. If a release is requested, choose its tag and source, finalize the matching versioned release notes, assess omitted applicable behavioral scenarios, execute the release workflow and inspect the actual downloaded draft asset before publication. No new release or tag has been created by this closeout record.
+At this closeout point the next step was to commit and review the branch; no tag had yet been created. The later merge, v0.3.0 release and additional verification are recorded below and in [the release notes](releases/v0.3.0.md).
 
 ## Additional v0.3.0 scenario review — 2026-12-03
 
@@ -58,7 +58,7 @@ The tagged kit is from `a2e1efdc5da37af6c7e7be203d590025ad9db27c`. Independent f
 - **Shared two-locale Logo preparation: PASS for the supplied fictional case.** The actor prepared complete en-US, zh-CN and shared candidates, one Draft with both consumers, and pending visual/upload evidence. The Git baseline showed published files unchanged; the checker reported zero errors and three review items.
 - **Shared two-locale promotion: INCONCLUSIVE / incomplete.** A separate actor recorded explicit fictional approval and live confirmation, froze commit `96adb8d5be83ba9c528ccdcb2050a9d3b34a336a`, and copied archive content. Automatic approval review rejected removal of the completed candidate because the task also asked that artifacts be retained for review. No promoted event was recorded; a subsequent checker run reported four missing frozen `.gitkeep` candidate paths and three review items. The partially changed disposable project was retained for inspection. This result is not a pass or evidence of a confirmed product defect; promotion and cleanup were not completed.
 
-Separately, the 74 implementation tests and the 57 upgrade, 36 handoff and 49 submission-history constructed-artifact assertions passed again. The GitHub tag workflow and downloaded draft package were checked as recorded in `releases/v0.3.0.md`. The draft release remains unpublished while the incomplete promotion scenario and release decision are resolved.
+Separately, the 74 implementation tests and the 57 upgrade, 36 handoff and 49 submission-history constructed-artifact assertions passed again. The GitHub tag workflow and downloaded draft package were checked as recorded in `releases/v0.3.0.md`. At this point the release was still a draft; it was later published with the maintainer's explicit acceptance of the recorded limits.
 
 ### Shared promotion follow-up — 2026-12-03
 

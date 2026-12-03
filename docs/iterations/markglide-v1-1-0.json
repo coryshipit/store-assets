@@ -2,7 +2,7 @@
   "schema_version": 1,
   "feedback": "reference/store-assets-markglide-v1.1.0-feedback.md",
   "branch": "iteration/markglide-v1-1-0-feedback",
-  "next_action": "Review and commit the remaining iteration changes; merge review and release-specific verification are separate.",
+  "next_action": "Iteration merged and v0.3.0 published; preserve the scoped evidence and remaining limitations below.",
   "items": [
     { "id": "workflow", "title": "Clarify archive and version semantics", "status": "done", "depends_on": [], "acceptance": "Preserve frozen text and baseline while identifying status and target.", "paths": ["starter-kit/store-assets-workflow.md"], "evidence": "See docs/MARKGLIDE-ITERATION.md and independent promotion scenario." },
     { "id": "comparison", "title": "Provide archive comparison and screenshot guidance", "status": "done", "depends_on": [], "acceptance": "Report byte differences and distinguish store rules from design advice.", "paths": ["starter-kit/scripts/compare-asset-trees.mjs"], "evidence": "See docs/MARKGLIDE-ITERATION.md for tests and limits." },
@@ -10,9 +10,20 @@
     { "id": "feedback-helper", "title": "Review feedback helper and recovery workflow", "status": "done", "depends_on": [], "acceptance": "Verify initialization, resumption, checks, non-overwrite and validation.", "paths": ["tools/feedback-iteration.mjs", "docs/FEEDBACK-WORKFLOW.md"], "evidence": "tests/feedback-iteration.test.mjs passed; status checked against this state on its expected branch." },
     { "id": "documentation-review", "title": "Reconcile documentation and closeout records", "status": "done", "depends_on": ["conformance", "feedback-helper"], "acceptance": "Align roadmap, iteration notes, release draft and user entry points with implemented work and evidence.", "paths": ["README.md", "starter-kit/README.md", "docs/ROADMAP.md", "docs/MARKGLIDE-ITERATION.md", "docs/releases/markglide-draft.md"], "evidence": "Closeout record documents changes, three passing tests and copied-kit standalone checks; release verification remains separate." }
   ],
+  "scenarios": [
+    { "name": "Frozen-text promotion", "items": ["workflow"], "result": "passed", "evidence": "One independent confirmed-promotion scenario passed; see docs/MARKGLIDE-ITERATION.md." },
+    { "name": "Listing and package versions", "items": ["workflow"], "result": "passed", "evidence": "Independent listing-only and package preparation reviewed for v0.3.0." },
+    { "name": "Legacy version ambiguity", "items": ["workflow"], "result": "passed", "evidence": "Independent legacy-record review retained the unknown historical meaning." },
+    { "name": "Screenshot preparation", "items": ["comparison"], "result": "passed", "evidence": "Independent fictional screenshot preparation reviewed for v0.3.0." },
+    { "name": "Read-only tree comparison", "items": ["comparison"], "result": "passed", "evidence": "Automated local tree-comparison test covered unchanged, changed, added, missing and unavailable inputs; this is implementation evidence, not an independent-agent scenario." },
+    { "name": "Shared Logo preparation", "items": ["workflow"], "result": "passed", "evidence": "Independent two-locale shared-asset preparation reviewed for v0.3.0." },
+    { "name": "Shared Logo promotion", "items": ["workflow"], "result": "inconclusive", "evidence": "Independent actor stopped before candidate cleanup; reviewer assisted completion and verified the artifact.", "deferral": "No independent-actor completion was claimed.", "release_acceptance": "Maintainer accepted this limitation for v0.3.0 on 2026-12-03; see docs/releases/v0.3.0.md." },
+    { "name": "Conformance review process", "items": ["conformance"], "result": "not_applicable", "evidence": "Review task; affected kit behavior is assessed in the named scenarios." },
+    { "name": "Feedback helper behavior", "items": ["feedback-helper"], "result": "passed", "evidence": "Fictional feedback progression and resumption tests passed." },
+    { "name": "Documentation review", "items": ["documentation-review"], "result": "not_applicable", "evidence": "Documentation-only closeout; no additional agent behavior introduced." }
+  ],
   "verification": [
     { "name": "Implementation and conformance", "status": "passed", "evidence": "Final review, test and artifact evidence recorded in docs/MARKGLIDE-ITERATION.md; actual release download remains separate." },
-    { "name": "Independent behavior", "status": "passed", "evidence": "One confirmed-promotion scenario passed; see docs/MARKGLIDE-ITERATION.md. Other variants are not claimed." },
-    { "name": "Release verification", "status": "deferred", "evidence": "No release is being published; verify actual workflow and downloaded asset at release time." }
+    { "name": "Release verification", "status": "passed", "evidence": "v0.3.0 workflow and downloaded draft asset verified; maintainer accepted remaining limitations. See docs/releases/v0.3.0.md." }
   ]
 }
