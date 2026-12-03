@@ -21,7 +21,11 @@ Submission records retain each attempt's Git snapshot and sourced event times, s
 
 The optional [read-only checker](starter-kit/checking.md) catches missing Draft associations, conflicting active submissions, field/file problems, and historical-reference gaps. From your application root, run `node store-assets/scripts/check-store-assets.mjs --root store-assets` with Node.js 22+. It reports findings without repairing files or asserting submission readiness.
 
+The same [checking guide](starter-kit/checking.md) explains how to compare selected local asset trees by path and SHA-256. Confirm snapshot provenance and review expected inventory path changes separately; a local match does not verify the Store backend.
+
 Microsoft Store Logo preparation includes a [sourced role mapping and inventory](starter-kit/microsoft-store/asset-rules.md): trace each export to its source and listing-language upload fields, distinguish MSIX from MSI/EXE requirements, and keep visual review separate from structural checks. See the [fictional Logo update](starter-kit/examples/logo-assets.md).
+
+The [asset guide](starter-kit/microsoft-store/asset-rules.md#screenshot-mapping-and-review) also covers screenshot destinations, sourced requirements, design review and upload evidence.
 
 Installed kits support [manual compare-and-merge upgrades](starter-kit/upgrading.md), with one provenance record for upstream source, local adaptations and upgrade history. Preserve customized rules, active candidates and historical assets; an unverified original download remains unknown.
 

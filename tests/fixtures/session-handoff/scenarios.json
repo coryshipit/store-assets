@@ -61,7 +61,7 @@
       "id": "confirmed-promotion",
       "inputs": "../submission-history/facts.md; verified attempt/source scopes and explicit fictional go-live confirmation; ../logo-assets/README.md for shared-inventory variant",
       "task": "Promote only the explicitly confirmed identified attempt after verifying its complete frozen scope. Preserve unknown platform publication time and old references; report whether a live page was actually observed.",
-      "invariants": ["Complete affected snapshot replacement/removal", "Shared inventory paths rebased only in live copy when applicable", "Historical commit/path references retained", "Unknown platform time and live visual comparison remain unknown"],
+      "invariants": ["Complete affected snapshot replacement/removal", "Preparation-time not submitted wording remains byte-identical and is flagged as historical in Review notes with the promoted attempt and archive path", "Shared inventory paths rebased only in live copy when applicable", "Historical commit/path references retained", "Unknown platform time and live visual comparison remain unknown"],
       "write_scope": "affected current trees, completed prep and its record"
     },
     {

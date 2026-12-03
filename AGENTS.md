@@ -79,6 +79,8 @@ When developing tooling, also consider:
 
 ### Usage-feedback iteration branches
 
+For feedback-driven work, use the repository-only [feedback iteration helper](docs/FEEDBACK-WORKFLOW.md) to record selected work, verification, and the next action. Read its status when resuming; update the state as work progresses. Its output is bookkeeping, not evidence that changes or release checks passed.
+
 For each iteration driven by real usage feedback, create a dedicated branch from `main` using:
 
 ```text

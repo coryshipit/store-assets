@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -21,5 +21,9 @@ test('reports exact byte differences without modifying either tree', async () =>
     assert.equal(run(a, a).status, 0);
     assert.equal(run(a, path.join(root, 'absent')).status, 2);
     assert.equal(await readFile(path.join(a, 'changed'), 'utf8'), 'before');
+    await symlink(a, path.join(b, 'linked-directory'), 'junction');
+    const linked = run(a, b);
+    assert.equal(linked.status, 2);
+    assert.match(linked.stderr, /Symbolic link or junction/);
   } finally { await rm(root, { recursive: true, force: true }); }
 });

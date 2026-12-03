@@ -23,6 +23,8 @@ For a read-only file-by-file comparison of a recovered snapshot and a candidate 
 
 For Logo changes, use the Microsoft-specific [asset roles and inventory guide](microsoft-store/asset-rules.md) and [Logo example](examples/logo-assets.md). Each export names its source, listing language consumers, and upload field. MSIX listing Logos and MSI/EXE box/poster art have distinct rules; package icons are separate application assets. Inventories support localized ownership or deliberate sharing without changing screenshot directories.
 
+For screenshots, use the same guide's [mapping and review section](microsoft-store/asset-rules.md#screenshot-mapping-and-review) to record the intended field, sources, technical constraints, visual review and upload evidence.
+
 To update an installed kit, follow [the manual upgrade guide](upgrading.md). Keep its [provenance record](provenance.json), compare incoming files in a separate folder, and merge local rules deliberately. The record keeps upstream release/commit/template evidence, local adaptations and upgrade history; an unknown original source stays unknown. Toolkit upgrades preserve current assets, active candidates and submission history. See [the customized-kit example](examples/manual-upgrade.md).
 
 In a new conversation, ask the agent to read the workflow and existing rulebook, inspect saved records/candidates, and identify the task before continuing. Its handoff points to the existing record, evidence, gaps and next action. A missing Draft or ambiguous ownership needs recovery; "continue" supplies no missing publication evidence. See [session examples](examples/session-handoff.md). Customer listing languages remain independent of the store interface language.
