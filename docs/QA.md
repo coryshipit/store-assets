@@ -32,6 +32,8 @@ Reusable facts, prompts, input states, and expected invariants belong under `tes
 
 [Checker scenarios](../tests/fixtures/checker/README.md) cover I.3 with the executable Node.js test suite. Run `node --test --test-reporter=spec tests/check-store-assets.test.mjs` after changing its parser, rules, Git access, output, or packaged invocation. Tests compare file/content inventories including local Git metadata, and exercise the script copied outside this repository. The user-facing invocation, parsing scope, and limits live in `starter-kit/checking.md`.
 
+For the standalone tree comparison, run `node --test tests/compare-asset-trees.test.mjs` after changing its behavior. Verify a packaged copy separately; its results compare selected local file bytes and cannot establish snapshot provenance or backend state.
+
 [Logo scenarios](../tests/fixtures/logo-assets/README.md) extend that suite for I.4: verified package-route roles, source/export/consumer mapping, PNG header checks, pending visual evidence, complete shared snapshots, and promotion path rebasing. Synthetic images are generated only in disposable execution copies. These implementation/artifact checks do not constitute fresh-agent behavior or live Store rendering evidence.
 
 [Manual-upgrade scenarios](../tests/fixtures/manual-upgrade/README.md) cover I.5. Run `node tests/exercises/manual-upgrade.mjs` after changing provenance, upgrade ownership/merge rules, or release identity stamping. The constructed exercise preserves a prior-format local extension and active Draft, records a blocked/resumed upgrade with unknown original identity, and executes the actual stamping code extracted from the release workflow in a disposable staging copy. It is not an automatic updater or independent agent verification.
@@ -74,6 +76,7 @@ Static, per-file checks. Do not modify any file to pass a check — fix the kit,
   - a static `README.md` at kit root
   - `templates/store-rulebook.md.template` at package level
   - `checking.md` and `scripts/check-store-assets.mjs` shipped together
+  - `scripts/compare-asset-trees.mjs` shipped with its usage and limitations in `checking.md`
   - `upgrading.md`, `provenance.json`, and `examples/manual-upgrade.md` ship together; source defaults and template markers agree
   - `examples/session-handoff.md` ships with workflow startup/missing-fact/handoff sections; it creates no separate authoritative status file
   - `microsoft-store/{current, release-prep, submissions, templates}/` present

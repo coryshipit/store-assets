@@ -19,7 +19,11 @@ Before actual submission, bind the approved complete candidate to a verified Git
 
 For a read-only structural check, run `node store-assets/scripts/check-store-assets.mjs --root store-assets` from your application root (Node.js 22+). It reports errors and review items without modifying files. See [checking.md](checking.md) for Git requirements, record syntax, and exit codes; zero errors does not mean ready for submission.
 
+For a read-only file-by-file comparison of a recovered snapshot and a candidate or archive, use the tree comparison command in [checking.md](checking.md). Review expected inventory path rebasing and any out-of-scope package separately.
+
 For Logo changes, use the Microsoft-specific [asset roles and inventory guide](microsoft-store/asset-rules.md) and [Logo example](examples/logo-assets.md). Each export names its source, listing language consumers, and upload field. MSIX listing Logos and MSI/EXE box/poster art have distinct rules; package icons are separate application assets. Inventories support localized ownership or deliberate sharing without changing screenshot directories.
+
+For screenshots, use the same guide's [mapping and review section](microsoft-store/asset-rules.md#screenshot-mapping-and-review) to record the intended field, sources, technical constraints, visual review and upload evidence.
 
 To update an installed kit, follow [the manual upgrade guide](upgrading.md). Keep its [provenance record](provenance.json), compare incoming files in a separate folder, and merge local rules deliberately. The record keeps upstream release/commit/template evidence, local adaptations and upgrade history; an unknown original source stays unknown. Toolkit upgrades preserve current assets, active candidates and submission history. See [the customized-kit example](examples/manual-upgrade.md).
 
@@ -44,7 +48,8 @@ store-assets/
 │   ├── manual-upgrade.md          # customized/unknown-origin upgrade example
 │   └── session-handoff.md         # saved-state continuation and field references
 ├── scripts/
-│   └── check-store-assets.mjs      # read-only structural checks, Node.js standard library
+│   ├── check-store-assets.mjs      # read-only structural checks, Node.js standard library
+│   └── compare-asset-trees.mjs     # read-only byte comparison of two selected trees
 ├── microsoft-store/
 │   ├── asset-rules.md             # verified Logo roles and inventory contract
 │   ├── current/                  # live, published assets (per locale)

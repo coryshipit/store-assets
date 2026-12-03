@@ -122,6 +122,10 @@ function prepare(id) {
   let snapshot = null;
   if (['review-fix', 'confirmed-promotion'].includes(id)) {
     write(path.join(current, 'logos/obsolete.svg'), '<svg><desc>Obsolete fixture input</desc></svg>\n');
+    if (id === 'confirmed-promotion') {
+      const listing = path.join(candidate, 'listing.md');
+      write(listing, read(listing).replace('Listing status: Published (fictional fixture baseline)', 'Listing status: not submitted (fictional preparation-time statement)'));
+    }
     if (id === 'review-fix') write(path.join(candidate, 'logos/obsolete.svg'), read(path.join(current, 'logos/obsolete.svg')));
     git(project, ['init', '--quiet', '--initial-branch=main']); git(project, ['config', 'user.name', 'Independent Fixture']); git(project, ['config', 'user.email', 'fixture@example.invalid']);
     git(project, ['config', 'core.autocrlf', 'false']); git(project, ['config', 'commit.gpgsign', 'false']); git(project, ['config', 'core.hooksPath', path.join(project, 'empty-hooks')]);

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "feedback": "reference/store-assets-markglide-v1.1.0-feedback.md",
+  "branch": "iteration/markglide-v1-1-0-feedback",
+  "next_action": "Review and commit the remaining iteration changes; merge review and release-specific verification are separate.",
+  "items": [
+    { "id": "workflow", "title": "Clarify archive and version semantics", "status": "done", "depends_on": [], "acceptance": "Preserve frozen text and baseline while identifying status and target.", "paths": ["starter-kit/store-assets-workflow.md"], "evidence": "See docs/MARKGLIDE-ITERATION.md and independent promotion scenario." },
+    { "id": "comparison", "title": "Provide archive comparison and screenshot guidance", "status": "done", "depends_on": [], "acceptance": "Report byte differences and distinguish store rules from design advice.", "paths": ["starter-kit/scripts/compare-asset-trees.mjs"], "evidence": "See docs/MARKGLIDE-ITERATION.md for tests and limits." },
+    { "id": "conformance", "title": "Complete final conformance review", "status": "done", "depends_on": ["workflow", "comparison"], "acceptance": "Assess applicable docs/QA.md checklist against final kit and record evidence and gaps.", "paths": ["docs/MARKGLIDE-ITERATION.md"], "evidence": "Final conformance review and limitations recorded in docs/MARKGLIDE-ITERATION.md; local archive and applicable tests passed." },
+    { "id": "feedback-helper", "title": "Review feedback helper and recovery workflow", "status": "done", "depends_on": [], "acceptance": "Verify initialization, resumption, checks, non-overwrite and validation.", "paths": ["tools/feedback-iteration.mjs", "docs/FEEDBACK-WORKFLOW.md"], "evidence": "tests/feedback-iteration.test.mjs passed; status checked against this state on its expected branch." },
+    { "id": "documentation-review", "title": "Reconcile documentation and closeout records", "status": "done", "depends_on": ["conformance", "feedback-helper"], "acceptance": "Align roadmap, iteration notes, release draft and user entry points with implemented work and evidence.", "paths": ["README.md", "starter-kit/README.md", "docs/ROADMAP.md", "docs/MARKGLIDE-ITERATION.md", "docs/releases/markglide-draft.md"], "evidence": "Closeout record documents changes, three passing tests and copied-kit standalone checks; release verification remains separate." }
+  ],
+  "verification": [
+    { "name": "Implementation and conformance", "status": "passed", "evidence": "Final review, test and artifact evidence recorded in docs/MARKGLIDE-ITERATION.md; actual release download remains separate." },
+    { "name": "Independent behavior", "status": "passed", "evidence": "One confirmed-promotion scenario passed; see docs/MARKGLIDE-ITERATION.md. Other variants are not claimed." },
+    { "name": "Release verification", "status": "deferred", "evidence": "No release is being published; verify actual workflow and downloaded asset at release time." }
+  ]
+}

@@ -164,6 +164,7 @@ update the submission record (status = Published)
 | G | Research and optimize the testing approach | in progress | I.6 aligns focused scenarios, evidence/retry/cleanup rules and release review after evaluating `testing/qa-strategy`. The first ten-scenario native independent execution set passed; repeated execution, cost/reliability and broader release-gate evaluation remain open. |
 | H | Clarify the unpacked-package user experience | proposed | first-time users may not know which folder to use after unzipping the release; improve the delivery artifact and make usage instructions explicit (2026-08-09) |
 | I | Iterate from DirPilot usage feedback | done | I.1-I.6 merged into `main` on 2026-10-27; implementation/artifact evidence and ten selected independent scenarios passed. Release checks remain separate. See [`DIRPILOT-ITERATION.md`](DIRPILOT-ITERATION.md). |
+| J | Evaluate and iterate from MarkGlide 1.1.0 usage feedback | in progress | Selected workflow, screenshot and read-only comparison changes are implemented; final kit conformance and one independent promotion scenario passed. Review and commit the remaining branch changes; release checks remain separate. See [`MARKGLIDE-ITERATION.md`](MARKGLIDE-ITERATION.md). |
 
 ### Task I stages
 
@@ -243,7 +244,7 @@ Static checks completed for the release: documentation and workflow consistency 
 
 ## Priority
 
-Current state (2026-10-27): Task I is merged and release `v0.2.0` is published. Its tagged source, release notes, conformance/scenario evidence, downloaded asset and stamped provenance are recorded above and in the versioned release notes. Broader Task G work remains open; first-submission support remains outside the accepted scope; Tasks D and H remain separate follow-up work.
+Current state: Task I is merged and release `v0.2.0` is published. Task J is under branch review; its implementation and scoped verification are recorded separately and do not constitute a new release. Broader Task G work remains open; first-submission support remains outside the accepted scope; Tasks D and H remain separate follow-up work.
 
 1. Keep lifecycle, naming, and terminology consistent across `README.md`, `starter-kit/`, templates, and examples.
 2. Research and decide the release-testing approach (Task G).
@@ -252,6 +253,7 @@ Current state (2026-10-27): Task I is merged and release `v0.2.0` is published. 
 
 ## Next steps
 
+- Complete Task J branch review and record the result; perform tag, draft asset and download checks separately if a release is requested.
 - Continue Task G: evaluate repeated execution, cost/reliability and release-gate evidence before treating one independent scenario set as a broad reliability result.
 - For each later release, retain the source/tag/notes linkage and verify the actual downloaded draft asset before publication.
 - Clarify and accept the concrete list for Task D with verifiable sources before writing it into `README.md`.
