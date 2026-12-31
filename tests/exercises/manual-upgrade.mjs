@@ -163,7 +163,8 @@ Legacy fixture; original platform date/source remain unknown.
   for (const incomingFile of list(incoming)) {
     const relative = path.relative(incoming, incomingFile).split(path.sep).join('/');
     if (relative === 'provenance.json' || relative.endsWith('/.gitkeep') || /^(?:microsoft-store|apple-app-store|google-play)\/(?:current|release-prep|submissions)\//.test(relative)) continue;
-    assert.ok(relative === 'README.md' || relative.endsWith('.md') || relative.startsWith('scripts/') || relative.startsWith('templates/') || relative.startsWith('microsoft-store/templates/'), 'Explicitly reviewed fixture toolkit scope: ' + relative);
+    const curseforgeKitFiles = new Set(['curseforge/scripts/curseforge.py', 'curseforge/templates/submission.md.template', 'curseforge/templates/upload-result.md.template', 'curseforge/templates/submission.json.template', 'curseforge/templates/project-rulebook.md.template']);
+    assert.ok(relative === 'README.md' || relative.endsWith('.md') || relative.startsWith('scripts/') || relative.startsWith('templates/') || relative.startsWith('microsoft-store/templates/') || curseforgeKitFiles.has(relative), 'Explicitly reviewed fixture toolkit scope: ' + relative);
     let content = fs.readFileSync(incomingFile);
     if (relative === 'store-assets-workflow.md') content = Buffer.from(content.toString('utf8') + '\n' + facts.workflow_adaptation + '\n');
     write(path.join(kit, relative), content);

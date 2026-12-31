@@ -8,6 +8,8 @@ For package context (what this is, how to start) see the static `README.md`. For
 
 ## 1. Before starting, the agent reads
 
+**CurseForge entry:** For an existing CurseForge WoW addon project, read [the CurseForge workflow](curseforge/workflow.md) and follow its independent rulebook, record format and checks. The remaining sections of this document describe Microsoft Store; do not generate its rulebook, apply its checker, or create other store state for a CurseForge-only task. Preserve existing local files during initialization and upgrades.
+
 There are two entry points, and they read different files: **first setup (initialization)** has no rulebook yet; **later tasks** do.
 
 ### 1.1 Initialization — the first entry (no rulebook exists yet)
@@ -25,7 +27,7 @@ Then identifies:
 - current application version
 - task: initialize
 
-Only `microsoft-store` is executable in this version. Apple App Store and Google Play directories are reserved skeletons, not adapters. If the requested store is unsupported, explain that no rules or templates exist and make no store-content changes.
+For Microsoft Store follow this document; the separate CurseForge WoW file-update adapter is described above. Apple App Store and Google Play directories are reserved skeletons, not adapters. If the requested store is unsupported, explain that no rules or templates exist and make no store-content changes.
 
 The Microsoft Store workflow manages updates only. Before initializing its rulebook or preparing a submission, verify that the application already has a published Microsoft Store listing and a current released version. For a first store submission, retain this work package in the project but use the store's official process outside Store Assets; do not create a submission record or release preparation here.
 

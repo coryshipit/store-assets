@@ -44,6 +44,7 @@ store-assets/
 ├── scripts/
 │   ├── check-store-assets.mjs      # standalone Node.js standard-library checker
 │   └── compare-asset-trees.mjs     # standalone read-only tree comparison
+├── curseforge/                    # WoW file-update workflow, templates and Python tools
 ├── microsoft-store/
 │   ├── asset-rules.md             # sourced roles and inventory ownership
 │   ├── current/
@@ -102,3 +103,5 @@ The workflow only runs when a `vX.Y.Z` tag is pushed. It packages `starter-kit/`
 | The zip is self-contained and documents the project on its own | done |
 | Packaging is repeatable and does not require manual steps | done |
 | Users can copy the zip content into their project and follow `store-assets/store-assets-workflow.md` | done |
+
+The CurseForge adapter under `starter-kit/curseforge/` is included as part of the self-contained kit. Its workflow, WoW profile, templates, fictional example and standalone Python script must remain together; it requires Python 3.9+ and Git for snapshot verification, with no repository-only runtime imports. Its promotion command writes the documented local archive and records; cleanup previews are read-only and confirmed cleanup moves the candidate into a retained location. Facts and status checks are read-only. Installed project data is not part of the release.

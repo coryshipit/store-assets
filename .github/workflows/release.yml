@@ -40,6 +40,10 @@ jobs:
           const versions = {
             'templates/store-rulebook.md.template': fs.readFileSync(root + 'templates/store-rulebook.md.template', 'utf8').match(/^template_version:\s*([^\r\n]+)$/m)?.[1],
             'microsoft-store/templates/asset-inventory.json.template': JSON.parse(fs.readFileSync(root + 'microsoft-store/templates/asset-inventory.json.template', 'utf8')).template_version,
+            'curseforge/templates/project-rulebook.md.template': fs.readFileSync(root + 'curseforge/templates/project-rulebook.md.template', 'utf8').match(/^template_version:\s*([^\r\n]+)$/m)?.[1],
+            'curseforge/templates/submission.md.template': fs.readFileSync(root + 'curseforge/templates/submission.md.template', 'utf8').match(/^template_version:\s*([^\r\n]+)$/m)?.[1],
+            'curseforge/templates/upload-result.md.template': fs.readFileSync(root + 'curseforge/templates/upload-result.md.template', 'utf8').match(/^template_version:\s*([^\r\n]+)$/m)?.[1],
+            'curseforge/templates/submission.json.template': JSON.parse(fs.readFileSync(root + 'curseforge/templates/submission.json.template', 'utf8')).template_version,
           };
           if (Object.keys(provenance.upstream.template_versions).length !== Object.keys(versions).length ||
               Object.entries(versions).some(([name, version]) => !version || provenance.upstream.template_versions[name] !== version)) throw new Error('Source provenance template versions disagree with shipped templates');
@@ -61,7 +65,7 @@ jobs:
             exit 1
           fi
 
-          for required in README.md checking.md upgrading.md provenance.json store-assets-workflow.md templates/store-rulebook.md.template scripts/check-store-assets.mjs scripts/compare-asset-trees.mjs examples/update-tasks.md examples/submission-history.md examples/logo-assets.md examples/manual-upgrade.md examples/session-handoff.md microsoft-store/asset-rules.md microsoft-store/templates/asset-inventory.json.template; do
+          for required in README.md checking.md upgrading.md provenance.json store-assets-workflow.md templates/store-rulebook.md.template scripts/check-store-assets.mjs scripts/compare-asset-trees.mjs examples/update-tasks.md examples/submission-history.md examples/logo-assets.md examples/manual-upgrade.md examples/session-handoff.md microsoft-store/asset-rules.md microsoft-store/templates/asset-inventory.json.template curseforge/workflow.md curseforge/profiles/wow-addon.md curseforge/templates/project-rulebook.md.template curseforge/templates/submission.json.template curseforge/templates/submission.md.template curseforge/templates/upload-result.md.template curseforge/examples/file-update.md curseforge/scripts/curseforge.py; do
             if ! printf '%s\n' "$entries" | grep -qx "store-assets/$required"; then
               echo "ERROR: required package file missing: $required"
               exit 1

@@ -8,6 +8,8 @@ $historyFacts = Join-Path $repoRoot 'tests/fixtures/submission-history/facts.md'
 $runRoot = Join-Path ([IO.Path]::GetTempPath()) ('store-assets-i2-' + [guid]::NewGuid().ToString('N'))
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $lf = [string][char]10
+$pathSeparator = [IO.Path]::DirectorySeparatorChar
+$pathComparison = if ($IsWindows) { [StringComparison]::OrdinalIgnoreCase } else { [StringComparison]::Ordinal }
 $passed = 0
 
 function Check([bool]$Condition, [string]$Message) {
@@ -32,8 +34,8 @@ function Commit([string]$Directory, [string]$Message) {
 }
 function Assert-RunPath([string]$Path) {
     $absolute = [IO.Path]::GetFullPath($Path)
-    $root = [IO.Path]::GetFullPath($runRoot).TrimEnd('\') + '\'
-    if (-not $absolute.StartsWith($root, [StringComparison]::OrdinalIgnoreCase)) { throw ('Unsafe mutation target: ' + $absolute) }
+    $root = [IO.Path]::GetFullPath($runRoot).TrimEnd($pathSeparator) + $pathSeparator
+    if (-not $absolute.StartsWith($root, $pathComparison)) { throw ('Unsafe mutation target: ' + $absolute) }
 }
 function Remove-RunPath([string]$Path) {
     Assert-RunPath $Path
@@ -127,7 +129,7 @@ function Promote([string]$Directory, [string]$Kit, [string]$CommitId) {
     Remove-RunPath $candidate
 }
 
-$script:gitExecutable = (Get-Command git -CommandType Application -ErrorAction Stop).Source
+$script:gitExecutable = (Get-Command git -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
 New-Item -ItemType Directory -Path $runRoot | Out-Null
 try {
     New-Item -ItemType Directory -Path (Join-Path $runRoot 'empty-hooks') | Out-Null
@@ -252,7 +254,7 @@ try {
     Write-Output 'PASS: dirty, untracked and ignored candidate gaps remain explicit; external Published fact does not fabricate local promotion.'
 
     $shallow = Join-Path $runRoot 'shallow'
-    $sourceUri = ([Uri]$app).AbsoluteUri
+    $sourceUri = [Uri]::new($app).AbsoluteUri
     $null = Invoke-FixtureGit -Directory $runRoot -Arguments @('clone','--quiet','--depth','1','--no-local',$sourceUri,$shallow)
     $isShallow = (Invoke-FixtureGit -Directory $shallow -Arguments @('rev-parse','--is-shallow-repository')).Text.Trim()
     $missing = Invoke-FixtureGit -Directory $shallow -Arguments @('cat-file','-e',($snapshot1 + '^{commit}')) -Expected @(128)
@@ -290,8 +292,8 @@ try {
 }
 finally {
     $absoluteRoot = [IO.Path]::GetFullPath($runRoot)
-    $tempBase = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\') + '\'
-    if (-not $absoluteRoot.StartsWith($tempBase, [StringComparison]::OrdinalIgnoreCase) -or -not ([IO.Path]::GetFileName($absoluteRoot)).StartsWith('store-assets-i2-')) { throw 'Unsafe fixture cleanup root' }
+    $tempBase = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd($pathSeparator) + $pathSeparator
+    if (-not $absoluteRoot.StartsWith($tempBase, $pathComparison) -or -not ([IO.Path]::GetFileName($absoluteRoot)).StartsWith('store-assets-i2-')) { throw 'Unsafe fixture cleanup root' }
     if (Test-Path -LiteralPath $absoluteRoot) { Remove-Item -LiteralPath $absoluteRoot -Recurse -Force }
     if (Test-Path -LiteralPath $absoluteRoot) { throw 'Fixture cleanup residue' }
     Write-Output 'Cleanliness PASS: disposable Git repositories and artifacts removed; source repository unchanged by exercise.'

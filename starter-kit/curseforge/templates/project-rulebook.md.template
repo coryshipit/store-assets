@@ -1,0 +1,13 @@
+# CurseForge project rulebook
+
+template_version: 1.0.0
+
+- Product and addon folder / matching TOC name:
+- Existing CurseForge project URL and evidence:
+- Confirmed published baseline and evidence (or unknown):
+- Build command and output path:
+- Supported WoW flavors and evidence:
+- Candidate changelog path and languages:
+- Project-specific review and approval rules:
+
+Follow `workflow.md` and `profiles/wow-addon.md`. Preserve project-specific adaptations on upgrade. This file does not assert that the project or baseline exists.

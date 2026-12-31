@@ -1,0 +1,22 @@
+# CurseForge file update
+
+template_version: 1.0.0
+
+This human-readable companion does not replace the machine-readable JSON submission record.
+
+- State: Draft
+- Repo version and evidence:
+- Dist artifact and evidence:
+- Confirmed public CurseForge baseline and evidence:
+- Candidate path and frozen Git revision: pending
+- ZIP path, bytes, SHA-256 and source commit: pending
+- Intended game versions, flavors and release type: pending
+- Canonical changelog path: pending
+- Upload result and evidence: pending
+- Publication evidence: pending
+- Promotion evidence: pending
+- Open items:
+
+## Events
+
+Record each event's source and known occurrence time separately from its observation and recording times. Preserve unknowns and append later corrections with their source.

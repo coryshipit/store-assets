@@ -54,4 +54,4 @@ Different stores may keep their own fields and validation rules, but the lifecyc
 
 ## 🎯 Current scope
 
-Microsoft Store updates for existing published listings are fully supported today. Store Assets does not manage an application's first store submission. Apple App Store and Google Play are future directions; no specific rules are assumed for them until they are researched and verified.
+Microsoft Store updates for existing published listings are supported. The [CurseForge WoW adapter](starter-kit/curseforge/workflow.md) supports preparation and manual upload evidence for file updates to existing projects; a journaled promotion command prompts an agent-assisted cleanup confirmation, and independent real-project validation is pending. Store Assets does not manage an application's first store submission. Apple App Store and Google Play are future directions; no specific rules are assumed for them until they are researched and verified.

@@ -1,0 +1,21 @@
+{
+  "template_version": "1.0.0",
+  "id": "REPLACE_WITH_FILE_STEM",
+  "state": "Draft",
+  "version": "pending",
+  "candidate_owner": "REPLACE_WITH_ID",
+  "repo_version": "pending",
+  "dist_artifact": "pending",
+  "curseforge_baseline": "unknown",
+  "snapshot": "pending",
+  "artifact_sha256": "pending",
+  "changelog": "pending",
+  "intended_game_versions": [],
+  "intended_flavors": [],
+  "release_type": "pending",
+  "upload_evidence": "pending",
+  "publication_evidence": "pending",
+  "promotion_evidence": "pending",
+  "events": [],
+  "open_items": []
+}

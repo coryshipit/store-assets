@@ -1,0 +1,19 @@
+# Upload result
+
+template_version: 1.0.0
+
+- Version:
+- File ID and source:
+- Filename:
+- Uploaded date/time and source (date-only if that is all the source shows):
+- Displayed size:
+- Selected game versions:
+- Selected flavors:
+- Release type:
+- Changelog matches frozen candidate: yes / no / unknown; evidence:
+- Project page changed: yes / no / unknown; evidence:
+- Processor outcome and evidence:
+- Public availability confirmed and evidence:
+- Observed at:
+- Recorded at:
+- Open items:

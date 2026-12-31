@@ -1,0 +1,5 @@
+# Fictional file update
+
+An existing addon `ExampleAddon` has a confirmed published baseline 1.0.0. The maintainer asks to prepare 1.0.1. The agent inspects all existing records and candidate contents, creates one Draft and a candidate changelog, then checks `ExampleAddon.zip` with `facts --addon ExampleAddon --version 1.0.1`. It records the facts and reviews intended versions. After all open items are addressed, it freezes the candidate in a Git commit and records that commit and paths; it moves the record to Ready for upload.
+
+The maintainer uploads it. A screenshot supplies a File ID and selected game versions but no precise upload time; the agent records only the observed date and screenshot source. An upload receipt is not publication evidence. After explicit confirmation that the file is public, the agent records Published and follows the manual archive steps. A subsequent Draft is blocked until that archive is completed. Nothing in this example establishes a real project, File ID or publication.

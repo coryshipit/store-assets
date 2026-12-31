@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "feedback": "docs/iterations/messageradar.md",
+  "branch": "iteration/messageradar-feedback",
+  "next_action": "Use the workflow in real projects; review problems found in use and start a new feedback iteration when needed.",
+  "items": [
+    {
+      "id": "contract",
+      "title": "Define CurseForge workflow and evidence contract",
+      "status": "done",
+      "depends_on": [],
+      "acceptance": "Document existing-project WoW updates, state, evidence, short update and manual archive.",
+      "paths": [
+        "starter-kit/curseforge/workflow.md",
+        "starter-kit/curseforge/templates"
+      ],
+      "evidence": "Draft workflow, templates, sourced profile and example added; independent agent behavior remains unverified."
+    },
+    {
+      "id": "checker",
+      "title": "Inspect WoW ZIP and saved status without writes",
+      "status": "done",
+      "depends_on": [
+        "contract"
+      ],
+      "acceptance": "Provide standalone ZIP facts, ownership and archive gates plus complete status summary; test success and failure cases.",
+      "paths": [
+        "starter-kit/curseforge/scripts/curseforge.py",
+        "tests/test_curseforge.py"
+      ],
+      "evidence": "21 copied-adapter Python tests pass, including snapshot, status and cleanup checks. Evidence authenticity and platform state remain manual."
+    },
+    {
+      "id": "promotion",
+      "title": "Implement safe recoverable automatic promotion",
+      "status": "done",
+      "depends_on": [
+        "contract",
+        "checker"
+      ],
+      "acceptance": "Preflight conflict and ownership, preserve history, recover interruption, and verify archive without deleting unrelated files.",
+      "paths": [
+        "starter-kit/curseforge"
+      ],
+      "evidence": "Journaled archive and explicit-confirmation cleanup: preview rechecks snapshot, record, baseline and archive; after user approval it rechecks and moves candidate to a retained path. Tests cover conflict, stale preview and preservation."
+    },
+    {
+      "id": "integration",
+      "title": "Integrate independent entry and preserve pilot upgrades",
+      "status": "done",
+      "depends_on": [
+        "contract"
+      ],
+      "acceptance": "Standalone package routes CurseForge independently and protects existing pilot records; packaging and full conformance checked.",
+      "paths": [
+        "starter-kit/README.md",
+        "starter-kit/store-assets-workflow.md",
+        "starter-kit/upgrading.md",
+        ".github/workflows/release.yml"
+      ],
+      "evidence": "Microsoft Git 2.56.1 regression passed 74 Node tests, 65 manual-upgrade, 36 session and 49 submission-history artifact assertions; 21 CurseForge tests passed. Required paths, markers, links and copied kit checked. Real pilot and independent-agent evidence remain open. Windows regression also passed; on 2026-12-31 the user accepted ongoing dogfooding in place of remaining standalone conformance and independent-agent acceptance."
+    },
+    {
+      "id": "pilot",
+      "title": "Validate real MessageRadar upgrade and next file update",
+      "status": "deferred",
+      "depends_on": [
+        "promotion",
+        "integration"
+      ],
+      "acceptance": "Verify retained history and complete a real published update using the upstream adapter.",
+      "paths": [
+        "docs/iterations/messageradar.md"
+      ],
+      "evidence": "On 2026-12-31 the user chose to validate through normal real-project use and revisit issues in a future feedback iteration; no real publication or migration is claimed."
+    }
+  ],
+  "verification": [
+    {
+      "name": "Implementation and conformance",
+      "status": "deferred",
+      "evidence": "macOS Git 2.56.1 and Windows Git 2.54.0: 74 Node tests, 65 manual-upgrade and 36 session-handoff assertions passed on each. Submission-history passed 49 assertions on macOS PowerShell 7.6.6 and Windows PowerShell 5.1. 21 CurseForge Python tests passed on macOS; Python was unavailable on Windows. Required kit paths, markers, 38 relative links, copied Microsoft checker and local ZIP layout passed; broader semantic conformance and independent behavior remain open. On 2026-12-31 the user chose to defer remaining dedicated acceptance and validate through real-project dogfooding."
+    },
+    {
+      "name": "Independent behavior",
+      "status": "deferred",
+      "evidence": "No independent fresh-agent scenarios run. On 2026-12-31 the user chose to defer remaining dedicated acceptance and validate through real-project dogfooding."
+    },
+    {
+      "name": "Release verification",
+      "status": "deferred",
+      "evidence": "No release requested; actual workflow and downloaded asset remain separate."
+    }
+  ]
+}

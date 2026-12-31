@@ -8,16 +8,18 @@ It is not a store backend, GUI, ASO platform, or auto-upload service. It standar
 
 1. Copy this folder into your application repository as `store-assets/` (it ships named `store-assets/`, so a direct copy needs no renaming). Each application project uses one independent `store-assets/` work package.
 2. Ask an agent to read `store-assets-workflow.md` before initializing or doing store work.
-3. Store Assets currently manages updates to an existing Microsoft Store listing. For a new application that has not yet been published, keep the work package in the project but complete the first store submission outside this workflow.
+3. For an existing CurseForge WoW addon project, follow the separate [CurseForge workflow](curseforge/workflow.md); it does not require a Microsoft Store rulebook. For Microsoft Store, Store Assets manages updates to an existing listing. For a new application that has not yet been published, keep the work package in the project but complete the first store submission outside this workflow.
 4. After a Microsoft Store version is live, the agent reads the rule template, confirms project facts (product name, default locale, current app version), and generates the rulebook `<PRODUCT_NAME>-store-assets.md`. Every later task then starts from the rulebook.
 
-For an initialized project, ask to prepare either a **listing-only update** (copy, screenshots, or Logos without a new package) or a **package update** (also used when a new package and listing changes ship together). A listing-only update keeps the confirmed published application version; no new package version is needed. Both tasks produce a complete candidate and an independent Draft record. Missing package evidence for a package update is recorded as pending and blocks readiness, rather than being invented.
+For an initialized Microsoft Store project, ask to prepare either a **listing-only update** (copy, screenshots, or Logos without a new package) or a **package update** (also used when a new package and listing changes ship together). A listing-only update keeps the confirmed published application version; no new package version is needed. Both tasks produce a complete candidate and an independent Draft record. Missing package evidence for a package update is recorded as pending and blocks readiness, rather than being invented.
 
 If candidate files already exist without their own record, ask the agent to inspect and recover their association before starting another update. See [update examples](examples/update-tasks.md) for field values and recovery cases.
 
 Before actual submission, bind the approved complete candidate to a verified Git commit and its repository-relative paths. Keep each attempt's reference after promotion or review fixes. Record store event times separately from when you learned or wrote them down: "it is live now" confirms publication, but does not establish the platform's publication timestamp. See [submission history examples](examples/submission-history.md).
 
-For a read-only structural check, run `node store-assets/scripts/check-store-assets.mjs --root store-assets` from your application root (Node.js 22+). It reports errors and review items without modifying files. See [checking.md](checking.md) for Git requirements, record syntax, and exit codes; zero errors does not mean ready for submission.
+The CurseForge workflow documents its Python checks and journaled promotion. After promotion, the agent previews retained-candidate cleanup and asks for explicit approval; it repeats the reminder before the next Draft if still pending.
+
+For a Microsoft Store read-only structural check, run `node store-assets/scripts/check-store-assets.mjs --root store-assets` from your application root (Node.js 22+). It reports errors and review items without modifying files. See [checking.md](checking.md) for Git requirements, record syntax, and exit codes; zero errors does not mean ready for submission.
 
 For a read-only file-by-file comparison of a recovered snapshot and a candidate or archive, use the tree comparison command in [checking.md](checking.md). Review expected inventory path rebasing and any out-of-scope package separately.
 
@@ -27,7 +29,7 @@ For screenshots, use the same guide's [mapping and review section](microsoft-sto
 
 To update an installed kit, follow [the manual upgrade guide](upgrading.md). Keep its [provenance record](provenance.json), compare incoming files in a separate folder, and merge local rules deliberately. The record keeps upstream release/commit/template evidence, local adaptations and upgrade history; an unknown original source stays unknown. Toolkit upgrades preserve current assets, active candidates and submission history. See [the customized-kit example](examples/manual-upgrade.md).
 
-In a new conversation, ask the agent to read the workflow and existing rulebook, inspect saved records/candidates, and identify the task before continuing. Its handoff points to the existing record, evidence, gaps and next action. A missing Draft or ambiguous ownership needs recovery; "continue" supplies no missing publication evidence. See [session examples](examples/session-handoff.md). Customer listing languages remain independent of the store interface language.
+In a new conversation, ask the agent to read the appropriate store workflow and existing rulebook, inspect saved records/candidates, and identify the task before continuing. Its handoff points to the existing record, evidence, gaps and next action. A missing Draft or ambiguous ownership needs recovery; "continue" supplies no missing publication evidence. See [session examples](examples/session-handoff.md). Customer listing languages remain independent of the store interface language.
 
 ## How the kit is organized
 
@@ -50,6 +52,7 @@ store-assets/
 ├── scripts/
 │   ├── check-store-assets.mjs      # read-only structural checks, Node.js standard library
 │   └── compare-asset-trees.mjs     # read-only byte comparison of two selected trees
+├── curseforge/                  # WoW file-update workflow, checks and journaled promotion
 ├── microsoft-store/
 │   ├── asset-rules.md             # verified Logo roles and inventory contract
 │   ├── current/                  # live, published assets (per locale)

@@ -60,3 +60,7 @@ Local first-submission support, Apple/Google rules, or other project extensions 
 | Earlier rulebook or ambiguous released-version field | Merge the baseline/target and archive-status guidance deliberately; review any collision with the new comparison script | Preserve old field values and frozen files. Explain evidence and unknown historical meaning in the existing record; do not infer a baseline or rewrite an approved snapshot |
 
 An active Draft may remain active with its existing gaps throughout this upgrade. A Submitted/In certification snapshot must retain its exact candidate bytes. Conflicting local rules or new checker findings can block the next dependent submission action; they do not authorize changing frozen content. See [the fictional upgrade example](examples/manual-upgrade.md).
+
+## CurseForge pilot installations
+
+Compare the incoming `curseforge/` adapter with local workflow and rules in a separate location. Preserve existing `current/`, `release-prep/`, `submissions/`, `retired-candidates/`, prior-external evidence and project rulebook; never overwrite or delete them during a kit upgrade. Pilot Markdown records are not automatically understood by the new JSON checker. Map each record deliberately only when identity, status and evidence are clear, retain the originals and record unknowns. Do not claim migration complete solely because the checker reports no JSON findings. Preserve provenance and local adaptations as described above.

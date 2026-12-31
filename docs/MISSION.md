@@ -4,7 +4,7 @@ Store Assets is a Git-native, agent-readable workflow for preparing and managing
 
 It helps developers and AI agents organize store copy, screenshots, release notes, submission records, and release-readiness state inside a Git repository, then hand off to the store's official CLI, API, or CI tooling for the actual submission.
 
-The current phase focuses on updates to existing Microsoft Store listings and delivers a documented workflow, reusable templates, and a copyable starter kit. An application's first store submission is outside the workflow's scope. Apple App Store and Google Play are future directions and are not assumed until researched and verified.
+The current phase focuses on updates to existing Microsoft Store listings and scoped CurseForge WoW addon file updates, with documented workflows, reusable templates, and a copyable starter kit. An application's first store submission is outside the workflow's scope. Apple App Store and Google Play are future directions and are not assumed until researched and verified.
 
 Store Assets is not a store backend replacement, not a SaaS, GUI, ASO platform, or auto-upload service. It standardizes preparation, not upload.
 

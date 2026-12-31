@@ -270,3 +270,7 @@ These are direction, not plans; each future store keeps the same high-level life
 - **Phase 5 — Publishing integrations:** official APIs, CLIs, CI/CD.
 
 These phases are not implementation plans until the spec, templates, and examples for the current phase are stable.
+
+## MessageRadar CurseForge iteration (in progress)
+
+The selected scope, feedback decisions, sources and outstanding evidence are tracked in [the MessageRadar iteration](iterations/messageradar.md) and its companion JSON state. Existing-project WoW file updates use a separate adapter with manual upload. No API upload or other game profiles are included. Implementation, copied-kit verification, independent behavior, safe automated promotion and real MessageRadar acceptance must be reported separately; no release is implied.
